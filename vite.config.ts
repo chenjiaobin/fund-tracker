@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 import Uni from '@uni-helper/plugin-uni'
 
 export default defineConfig({
+  // GitHub Pages 项目站是子路径（/fund-tracker/），构建时用相对路径避免资源 404；
+  // 本地 dev 与 WorkBuddy 根路径部署仍用 '/'
+  base: process.env.GITHUB_PAGES === 'true' ? './' : '/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

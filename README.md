@@ -2,6 +2,9 @@
 
 一个本地优先、无数据库/无服务器的基金自选 + 持仓 + AI 分析工具。基于 **uni-app (Vue3 + Vite + TS)**，一套代码可编译到 H5 / 微信小程序 / App。
 
+> **在线体验（H5）**：https://chenjiaobin.github.io/fund-tracker/
+> 由 GitHub Actions 自动构建部署，push 到 `main` 即更新。数据只存在你自己浏览器本地，不会上传。
+
 ## 已实现功能
 
 - 基金代码/名称搜索（天天基金公开接口；**接口失败只提示，不使用任何内置示例数据**，避免把假数字当真）
@@ -45,6 +48,8 @@ H5 产物是**纯静态**的，不依赖任何后端或代理，可直接部署�
 npm run build          # 产物 → dist/build/h5
 # 把 dist/build/h5 整个目录上传到静态托管即可
 ```
+
+**本项目已配置 GitHub Actions**（`.github/workflows/deploy.yml`）：push 到 `main` 自动构建并部署到 GitHub Pages，在线地址 https://chenjiaobin.github.io/fund-tracker/ 。首次使用需在仓库 Settings → Pages → Source 选 **GitHub Actions**。构建时通过 `GITHUB_PAGES=true` 让 Vite 输出相对路径（`/fund-tracker/` 子路径下资源不 404），本地开发不受影响。
 
 关键点：`src/api/public.ts` 是公网直连数据层，全部使用 CORS 开放或 `<script>` 静态资源：
 
